@@ -1,28 +1,4 @@
 :root {
 	--font-heading: "Cera";
 	--font-body: "Inter";
-
-	--font-size-largest: 3.5rem;
-	--font-size-large: 2.5rem;
-	--font-size-bigger: 1.7rem;
-	--font-size-big: 1.4rem;
-	--font-size-regular: 0.75rem;
-	--font-size-small: 0.65rem;
-
-	--letter-spacing-largest: 4px;
-	--letter-spacing-big: 1px;
-	--letter-spacing-regular: 1.8px;
-	--letter-spacing-small: 1.5px;
-
-	--line-height-large: 3.5rem;
-	--line-height-bigger: 2rem;
-	--line-height-big: 1.8rem;
-	--line-height-regular: 1.5rem;
-	--line-height-small: 1rem;
-
-	--color-background: #ffffff;
-	--color-text: #000000;
-	--color-lightergray: #f7f7f7;
-	--color-lightgray: #dddddd;
-	--color-darkgray: #999999;
 }

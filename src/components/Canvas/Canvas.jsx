@@ -2,7 +2,7 @@ import p5 from "p5";
 import { useRef, useEffect } from "react";
 import "./Canvas.css";
 
-function Canvas({ showTrail }) {
+function Canvas() {
 	const canvasRef = useRef(null);
 	useEffect(() => {
 		let x = [];
@@ -45,12 +45,7 @@ function Canvas({ showTrail }) {
 			instance.remove();
 		};
 	}, []);
-	return (
-		<div
-			id="canvas"
-			className={showTrail ? "" : "invisible"}
-			ref={canvasRef}></div>
-	);
+	return <div id="canvas" ref={canvasRef}></div>;
 }
 
 export default Canvas;
