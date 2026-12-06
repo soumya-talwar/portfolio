@@ -1,0 +1,81 @@
+#container {
+	width: 100vw;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 4rem;
+}
+
+#name {
+	font-weight: 320;
+	font-size: var(--font-size-small);
+	letter-spacing: var(--letter-spacing-large);
+}
+
+#headline {
+	font-size: var(--font-size-largest);
+	font-weight: 300;
+	letter-spacing: var(--letter-spacing-largest);
+}
+
+#kaomoji {
+	font-size: var(--font-size-largest);
+	font-weight: 300;
+	letter-spacing: var(--letter-spacing-largest);
+}
+
+#folders {
+	width: 100vw;
+	height: 100vh;
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 2;
+}
+
+.folder {
+	height: fit-content;
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	cursor: pointer;
+}
+
+#folder-projects {
+	width: 13vw;
+	top: 5%;
+	left: 6%;
+}
+
+#folder-contact {
+	width: 6vw;
+	top: 15%;
+	right: 5%;
+}
+
+#folder-experiments {
+	width: 5vw;
+	bottom: 10%;
+	left: 13%;
+}
+
+#folder-services {
+	width: 10vw;
+	bottom: 15%;
+	right: 15%;
+}
+
+.folder-image {
+	width: 100%;
+}
+
+.folder-title {
+	font-weight: 300;
+	font-size: var(--font-size-small);
+	letter-spacing: var(--letter-spacing-regular);
+	white-space: nowrap;
+}
