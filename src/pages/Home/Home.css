@@ -18,14 +18,12 @@
 
 #headline {
 	font-size: var(--font-size-largest);
-	font-weight: 300;
 	letter-spacing: var(--letter-spacing-largest);
 }
 
 #kaomoji {
 	height: 4rem;
 	font-size: var(--font-size-largest);
-	font-weight: 300;
 }
 
 #selfie {

@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import Folder from "../../components/Folder/Folder";
+import Gallery from "../../components/Gallery/Gallery";
 import "./Home.css";
 import hello1 from "../../assets/audio/hellos/1.m4a";
 import hello2 from "../../assets/audio/hellos/2.m4a";
@@ -19,53 +20,8 @@ function Home() {
 		left: 0,
 		index: 0,
 	});
-	const folderData = {
-		projects: {
-			title: "see my works",
-			animation: {
-				x: [0, 55],
-				y: [0, -35],
-				rotate: [0, 4],
-				duration: 4,
-				delay: 0,
-			},
-			kaomoji: "ᕕ( ᐛ )ᕗ",
-		},
-		contact: {
-			title: "let's be friends",
-			animation: {
-				x: [0, 35],
-				y: [0, 25],
-				rotate: [0, -3],
-				duration: 4.5,
-				delay: -2,
-			},
-			kaomoji: "(⸝⸝0⸝⸝0⸝⸝)",
-		},
-		experiments: {
-			title: "smaller experiments",
-			animation: {
-				x: [0, 45],
-				y: [0, -30],
-				rotate: [0, 5],
-				duration: 3.5,
-				delay: -1,
-			},
-			kaomoji: "〜⁠(⁠꒪⁠꒳⁠꒪⁠)⁠〜",
-		},
-		services: {
-			title: "what i offer professionally",
-			animation: {
-				x: [0, 40],
-				y: [0, 20],
-				rotate: [0, -3],
-				duration: 4.25,
-				delay: -3,
-			},
-			kaomoji: "∠( ᐛ 」∠)＿",
-		},
-	};
 	const [kaomoji, setKaomoji] = useState("ദ്ദി˙∇˙)ว");
+	const [gallery, setGallery] = useState(false);
 	return (
 		<>
 			<div id="container">
@@ -92,16 +48,59 @@ function Home() {
 				</p>
 				<h1 id="headline">i build unusual experiences</h1>
 				<h1 id="kaomoji">{kaomoji}</h1>
-				{Object.entries(folderData).map(([type, data]) => (
-					<Folder
-						key={type}
-						type={type}
-						title={data.title}
-						animation={data.animation}
-						kaomoji={data.kaomoji}
-						setKaomoji={setKaomoji}
-					/>
-				))}
+				<Folder
+					type="projects"
+					title="see my works"
+					animation={{
+						x: [0, 55],
+						y: [0, -35],
+						rotate: [0, 4],
+						duration: 4,
+						delay: 0,
+					}}
+					kaomoji="ᕕ( ᐛ )ᕗ"
+					setKaomoji={setKaomoji}
+					action={() => setGallery(true)}
+				/>
+				<Folder
+					type="contact"
+					title="let's be friends"
+					animation={{
+						x: [0, 35],
+						y: [0, 25],
+						rotate: [0, -3],
+						duration: 4.5,
+						delay: -2,
+					}}
+					kaomoji="(⸝⸝0⸝⸝0⸝⸝)"
+					setKaomoji={setKaomoji}
+				/>
+				<Folder
+					type="experiments"
+					title="smaller experiments"
+					animation={{
+						x: [0, 45],
+						y: [0, -30],
+						rotate: [0, 5],
+						duration: 3.5,
+						delay: -1,
+					}}
+					kaomoji="〜⁠(⁠꒪⁠꒳⁠꒪⁠)⁠〜"
+					setKaomoji={setKaomoji}
+				/>
+				<Folder
+					type="services"
+					title="what i offer professionally"
+					animation={{
+						x: [0, 40],
+						y: [0, 20],
+						rotate: [0, -3],
+						duration: 4.25,
+						delay: -3,
+					}}
+					kaomoji="∠( ᐛ 」∠)＿"
+					setKaomoji={setKaomoji}
+				/>
 			</div>
 			<img
 				id="selfie"
@@ -109,6 +108,7 @@ function Home() {
 				style={{ left: `${selfie.left + 20}px`, top: `${selfie.top + 20}px` }}
 				className={selfie.visible ? "" : "invisible"}
 			/>
+			<Gallery gallery={gallery} setGallery={setGallery} />
 		</>
 	);
 }

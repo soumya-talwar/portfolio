@@ -76,7 +76,6 @@
 }
 
 .folder-title {
-	font-weight: 300;
 	font-size: var(--font-size-small);
 	letter-spacing: var(--letter-spacing-regular);
 	white-space: nowrap;

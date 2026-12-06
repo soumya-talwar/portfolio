@@ -3,9 +3,16 @@
 	--font-body: "Inter";
 
 	--font-size-largest: 3rem;
+	--font-size-large: 2rem;
 	--font-size-small: 0.8rem;
 
 	--letter-spacing-largest: 10px;
 	--letter-spacing-large: 8px;
+	--letter-spacing-big: 2px;
 	--letter-spacing-regular: 1px;
+
+	--line-height-small: 1.8rem;
+
+	--color-red: #ff5f57;
+	--color-gray: #999999;
 }
