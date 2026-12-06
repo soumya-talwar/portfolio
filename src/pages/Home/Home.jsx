@@ -29,6 +29,7 @@ function Home() {
 				duration: 4,
 				delay: 0,
 			},
+			kaomoji: "ᕕ( ᐛ )ᕗ",
 		},
 		contact: {
 			title: "let's be friends",
@@ -39,6 +40,7 @@ function Home() {
 				duration: 4.5,
 				delay: -2,
 			},
+			kaomoji: "(⸝⸝0⸝⸝0⸝⸝)",
 		},
 		experiments: {
 			title: "smaller experiments",
@@ -49,6 +51,7 @@ function Home() {
 				duration: 3.5,
 				delay: -1,
 			},
+			kaomoji: "〜⁠(⁠꒪⁠꒳⁠꒪⁠)⁠〜",
 		},
 		services: {
 			title: "what i offer professionally",
@@ -59,8 +62,10 @@ function Home() {
 				duration: 4.25,
 				delay: -3,
 			},
+			kaomoji: "∠( ᐛ 」∠)＿",
 		},
 	};
+	const [kaomoji, setKaomoji] = useState("ദ്ദി˙∇˙)ว");
 	return (
 		<>
 			<div id="container">
@@ -86,13 +91,15 @@ function Home() {
 					SOUMYA TALWAR
 				</p>
 				<h1 id="headline">i build unusual experiences</h1>
-				<h1 id="kaomoji">ദ്ദി˙∇˙)ว</h1>
+				<h1 id="kaomoji">{kaomoji}</h1>
 				{Object.entries(folderData).map(([type, data]) => (
 					<Folder
 						key={type}
 						type={type}
 						title={data.title}
 						animation={data.animation}
+						kaomoji={data.kaomoji}
+						setKaomoji={setKaomoji}
 					/>
 				))}
 			</div>
