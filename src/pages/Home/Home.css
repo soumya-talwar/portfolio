@@ -13,6 +13,7 @@
 	font-weight: 320;
 	font-size: var(--font-size-small);
 	letter-spacing: var(--letter-spacing-large);
+	cursor: default;
 }
 
 #headline {
@@ -25,4 +26,10 @@
 	font-size: var(--font-size-largest);
 	font-weight: 300;
 	letter-spacing: var(--letter-spacing-largest);
+}
+
+#selfie {
+	position: absolute;
+	height: 50vh;
+	width: auto;
 }

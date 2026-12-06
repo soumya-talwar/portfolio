@@ -50,3 +50,7 @@ h6 {
 	font-family: var(--font-heading);
 	margin: 0;
 }
+
+.invisible {
+	display: none !important;
+}

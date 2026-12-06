@@ -1,8 +1,25 @@
+import { useState, useRef } from "react";
 import Folder from "../../components/Folder/Folder";
 import "./Home.css";
+import hello1 from "../../assets/audio/hellos/1.m4a";
+import hello2 from "../../assets/audio/hellos/2.m4a";
+import hello3 from "../../assets/audio/hellos/3.m4a";
+import hello4 from "../../assets/audio/hellos/4.m4a";
+import me1 from "../../assets/images/me/1.webp";
+import me2 from "../../assets/images/me/2.webp";
+import me3 from "../../assets/images/me/3.webp";
 
 function Home() {
-	let folderData = {
+	const hellos = [hello1, hello2, hello3, hello4];
+	const helloRefs = useRef(hellos.map((hello) => new Audio(hello)));
+	const selfies = [me1, me2, me3];
+	const [selfie, setSelfie] = useState({
+		visible: false,
+		top: 0,
+		left: 0,
+		index: 0,
+	});
+	const folderData = {
 		projects: {
 			title: "see my works",
 			animation: {
@@ -47,7 +64,27 @@ function Home() {
 	return (
 		<>
 			<div id="container">
-				<p id="name">SOUMYA TALWAR</p>
+				<p
+					id="name"
+					onMouseEnter={(e) => {
+						const hello =
+							helloRefs.current[
+								Math.floor(Math.random() * helloRefs.current.length)
+							];
+						hello.currentTime = 0;
+						hello.play();
+						setSelfie((prev) => ({
+							visible: true,
+							left: e.clientX,
+							top: e.clientY,
+							index: prev.index + 1,
+						}));
+					}}
+					onMouseLeave={() => {
+						setSelfie({ ...selfie, visible: false });
+					}}>
+					SOUMYA TALWAR
+				</p>
 				<h1 id="headline">i build unusual experiences</h1>
 				<h1 id="kaomoji">ദ്ദി˙∇˙)ว</h1>
 				{Object.entries(folderData).map(([type, data]) => (
@@ -59,6 +96,12 @@ function Home() {
 					/>
 				))}
 			</div>
+			<img
+				id="selfie"
+				src={selfies[selfie.index % 3]}
+				style={{ left: `${selfie.left + 20}px`, top: `${selfie.top + 20}px` }}
+				className={selfie.visible ? "" : "invisible"}
+			/>
 		</>
 	);
 }
