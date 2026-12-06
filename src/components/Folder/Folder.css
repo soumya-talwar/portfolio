@@ -1,0 +1,83 @@
+.folder-stage {
+	position: absolute;
+}
+
+#stage-projects {
+	top: 0;
+	left: 0;
+	width: 30%;
+	height: 35%;
+}
+
+#stage-contact {
+	top: 0;
+	right: 0;
+	width: 30%;
+	height: 35%;
+}
+
+#stage-experiments {
+	bottom: 0;
+	left: 0;
+	width: 30%;
+	height: 35%;
+}
+
+#stage-services {
+	bottom: 0;
+	right: 0;
+	width: 30%;
+	height: 35%;
+}
+
+.folder-wrapper {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.folder {
+	height: fit-content;
+	width: fit-content;
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	cursor: pointer;
+}
+
+#folder-projects {
+	width: 13vw;
+	top: 20%;
+	left: 15%;
+}
+
+#folder-contact {
+	width: 6vw;
+	top: 25%;
+	right: 30%;
+}
+
+#folder-experiments {
+	width: 5vw;
+	bottom: 40%;
+	left: 35%;
+}
+
+#folder-services {
+	width: 10vw;
+	bottom: 35%;
+	right: 40%;
+}
+
+.folder-image {
+	width: 100%;
+}
+
+.folder-title {
+	font-weight: 300;
+	font-size: var(--font-size-small);
+	letter-spacing: var(--letter-spacing-regular);
+	white-space: nowrap;
+}
