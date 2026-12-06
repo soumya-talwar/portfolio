@@ -41,7 +41,7 @@ function Home() {
 			},
 		},
 		experiments: {
-			title: "some experiments",
+			title: "smaller experiments",
 			animation: {
 				x: [0, 45],
 				y: [0, -30],
@@ -51,7 +51,7 @@ function Home() {
 			},
 		},
 		services: {
-			title: "what do i do?",
+			title: "what i offer professionally",
 			animation: {
 				x: [0, 40],
 				y: [0, 20],
