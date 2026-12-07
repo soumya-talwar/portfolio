@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./Gallery.css";
 const visuals = import.meta.glob("../../assets/images/projects/*", {
 	eager: true,
@@ -10,6 +10,19 @@ function Gallery({ projects, setGallery }) {
 	const videoRef = useRef(null);
 	const [selected, setSelected] = useState(0);
 	const [playing, setPlaying] = useState(false);
+	useEffect(() => {
+		window.addEventListener("keydown", (event) => {
+			if (event.key === "ArrowUp") setSelected((prev) => Math.max(0, prev - 1));
+			else if (event.key === "ArrowDown")
+				setSelected((prev) => Math.min(prev + 1, projects.length - 1));
+			else if (event.key === "Escape") {
+				setGallery(false);
+				videoRef.current.pause();
+				setSelected(0);
+				setPlaying(false);
+			}
+		});
+	}, []);
 	return (
 		<>
 			<div id="gallery-wrapper">
