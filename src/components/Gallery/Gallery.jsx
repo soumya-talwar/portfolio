@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { motion } from "motion/react";
 import "./Gallery.css";
 const visuals = import.meta.glob("../../assets/images/projects/*", {
 	eager: true,
@@ -34,7 +35,24 @@ function Gallery({ projects, setGallery }) {
 	return (
 		<>
 			<div id="gallery-wrapper">
-				<div id="gallery">
+				<motion.div
+					id="gallery"
+					initial={{
+						opacity: 0,
+						scale: 0.7,
+					}}
+					animate={{
+						opacity: 1,
+						scale: 1,
+					}}
+					exit={{
+						opacity: 0,
+						scale: 0.9,
+					}}
+					transition={{
+						duration: 0.35,
+						ease: [0.22, 1, 0.36, 1],
+					}}>
 					<div
 						id="close"
 						onClick={() => {
@@ -112,7 +130,7 @@ function Gallery({ projects, setGallery }) {
 							<img src={play} className={playing ? "hidden" : ""}></img>
 						</div>
 					</div>
-				</div>
+				</motion.div>
 			</div>
 		</>
 	);

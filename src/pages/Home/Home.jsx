@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { AnimatePresence } from "motion/react";
 import Folder from "../../components/Folder/Folder";
 import Gallery from "../../components/Gallery/Gallery";
 import { projects } from "../../data/projects";
@@ -125,7 +126,9 @@ function Home() {
 				style={{ left: `${selfie.left + 20}px`, top: `${selfie.top + 20}px` }}
 				className={selfie.visible ? "" : "invisible"}
 			/>
-			{gallery && <Gallery projects={projects} setGallery={setGallery} />}
+			<AnimatePresence>
+				{gallery && <Gallery projects={projects} setGallery={setGallery} />}
+			</AnimatePresence>
 		</>
 	);
 }
