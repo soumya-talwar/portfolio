@@ -38,6 +38,24 @@
 	cursor: pointer;
 }
 
+#thumbnail-tooltip {
+	display: block;
+	position: fixed;
+	background-color: var(--color-darkgray);
+	width: fit-content;
+	border-radius: 10px;
+	padding: 0.25rem 1rem;
+	z-index: 4;
+}
+
+#thumbnail-tooltip p {
+	font-size: var(--font-size-small);
+	color: var(--color-white);
+	letter-spacing: var(--letter-spacing-big);
+	line-height: var(--line-height-small);
+	white-space: nowrap;
+}
+
 #gallery-thumbnails {
 	display: flex;
 	flex-direction: column;

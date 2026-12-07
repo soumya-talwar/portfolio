@@ -7,11 +7,17 @@ const visuals = import.meta.glob("../../assets/images/projects/*", {
 import play from "../../assets/images/play.png";
 
 function Gallery({ projects, setGallery }) {
-	const videoRef = useRef(null);
 	const [selected, setSelected] = useState(0);
+	const [tooltip, setTooltip] = useState({
+		text: "",
+		top: 0,
+		left: 0,
+		visible: false,
+	});
+	const videoRef = useRef(null);
 	const [playing, setPlaying] = useState(false);
 	useEffect(() => {
-		window.addEventListener("keydown", (event) => {
+		const keyboardEvents = (event) => {
 			if (event.key === "ArrowUp") setSelected((prev) => Math.max(0, prev - 1));
 			else if (event.key === "ArrowDown")
 				setSelected((prev) => Math.min(prev + 1, projects.length - 1));
@@ -21,7 +27,9 @@ function Gallery({ projects, setGallery }) {
 				setSelected(0);
 				setPlaying(false);
 			}
-		});
+		};
+		window.addEventListener("keydown", keyboardEvents);
+		return () => window.removeEventListener("keydown", keyboardEvents);
 	}, []);
 	return (
 		<>
@@ -35,6 +43,15 @@ function Gallery({ projects, setGallery }) {
 							setSelected(0);
 							setPlaying(false);
 						}}></div>
+					<div
+						id="thumbnail-tooltip"
+						style={{
+							top: tooltip.top,
+							left: tooltip.left,
+							visibility: tooltip.visible ? "visible" : "hidden",
+						}}>
+						<p>{tooltip.text}</p>
+					</div>
 					<div id="gallery-thumbnails">
 						{projects.map((project, index) => (
 							<div
@@ -42,6 +59,17 @@ function Gallery({ projects, setGallery }) {
 								className={
 									index === selected ? "thumbnail active" : "thumbnail"
 								}
+								onMouseEnter={(event) => {
+									setTooltip({
+										text: project.title,
+										top: event.currentTarget.getBoundingClientRect().top - 5,
+										left: event.currentTarget.getBoundingClientRect().left + 10,
+										visible: true,
+									});
+								}}
+								onMouseLeave={() => {
+									setTooltip((prev) => ({ ...prev, visible: false }));
+								}}
 								onClick={() => {
 									videoRef.current.pause();
 									setSelected(index);
