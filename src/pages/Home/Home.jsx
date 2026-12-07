@@ -1,6 +1,7 @@
-import { useState, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import Folder from "../../components/Folder/Folder";
 import Gallery from "../../components/Gallery/Gallery";
+import { projects } from "../../data/projects";
 import "./Home.css";
 import hello1 from "../../assets/audio/hellos/1.m4a";
 import hello2 from "../../assets/audio/hellos/2.m4a";
@@ -22,6 +23,22 @@ function Home() {
 	});
 	const [kaomoji, setKaomoji] = useState("ദ്ദി˙∇˙)ว");
 	const [gallery, setGallery] = useState(false);
+	useEffect(() => {
+		const preloadedVideos = projects.map((project) => {
+			const video = document.createElement("video");
+			video.preload = "metadata";
+			video.src = `/${project.url}.webm`;
+			video.load();
+			return video;
+		});
+		return () => {
+			preloadedVideos.forEach((video) => {
+				video.pause();
+				video.removeAttribute("src");
+				video.load();
+			});
+		};
+	}, []);
 	return (
 		<>
 			<div id="container">
@@ -108,7 +125,7 @@ function Home() {
 				style={{ left: `${selfie.left + 20}px`, top: `${selfie.top + 20}px` }}
 				className={selfie.visible ? "" : "invisible"}
 			/>
-			<Gallery gallery={gallery} setGallery={setGallery} />
+			{gallery && <Gallery projects={projects} setGallery={setGallery} />}
 		</>
 	);
 }

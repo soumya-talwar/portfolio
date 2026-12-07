@@ -1,35 +1,75 @@
-import { useState } from "react";
-import Reel from "../../components/Reel/Reel";
-import { projects } from "../../data/projects";
+import { useState, useRef } from "react";
 import "./Gallery.css";
-import park from "../../assets/images/park.png";
-import odit from "../../assets/images/odit.png";
-import eek from "../../assets/images/eek.png";
-import jive from "../../assets/images/jive.png";
-import toll from "../../assets/images/toll.png";
-import dokidoki from "../../assets/images/dokidoki.png";
+const visuals = import.meta.glob("../../assets/images/projects/*", {
+	eager: true,
+	import: "default",
+});
+import play from "../../assets/images/play.png";
 
-function Gallery({ gallery, setGallery }) {
+function Gallery({ projects, setGallery }) {
+	const videoRef = useRef(null);
 	const [selected, setSelected] = useState(0);
-	const works = { park, odit, eek, jive, toll, dokidoki };
+	const [playing, setPlaying] = useState(false);
 	return (
 		<>
-			<div id="gallery-wrapper" className={gallery ? "" : "invisible"}>
+			<div id="gallery-wrapper">
 				<div id="gallery">
-					<div id="close" onClick={() => setGallery(false)}></div>
-					<div id="thumbnails">
-						{projects.map((project) => (
-							<img className="thumbnail" src={works[project.url]} />
+					<div
+						id="close"
+						onClick={() => {
+							setGallery(false);
+							videoRef.current.pause();
+							setSelected(0);
+							setPlaying(false);
+						}}></div>
+					<div id="gallery-thumbnails">
+						{projects.map((project, index) => (
+							<div
+								key={project.url}
+								className={
+									index === selected ? "thumbnail active" : "thumbnail"
+								}
+								onClick={() => {
+									videoRef.current.pause();
+									setSelected(index);
+									setPlaying(false);
+								}}>
+								<img
+									src={
+										visuals[`../../assets/images/projects/${project.url}.png`]
+									}
+								/>
+							</div>
 						))}
 					</div>
-					<div id="info">
+					<div id="gallery-info">
 						<h1 id="project-headline">{projects[selected].title}</h1>
 						<h2 id="project-subhead">{projects[selected].description}</h2>
 						<p id="project-tools">{projects[selected].tools.join(" / ")}</p>
 						<p id="project-year">{`Built in ${projects[selected].year}`}</p>
 					</div>
-					<div id="reel">
-						<Reel url={projects[selected].gallery[0].url} />
+					<div id="gallery-video">
+						<video
+							key={projects[selected].url}
+							ref={videoRef}
+							poster={
+								visuals[
+									`../../assets/images/projects/${projects[selected].url}.png`
+								]
+							}>
+							<source
+								src={`/${projects[selected].url}.webm`}
+								type="video/webm"></source>
+						</video>
+						<div
+							id="video-play"
+							onClick={() => {
+								if (playing) videoRef.current.pause();
+								else videoRef.current.play();
+								setPlaying((prev) => !prev);
+							}}>
+							<img src={play} className={playing ? "hidden" : ""}></img>
+						</div>
 					</div>
 				</div>
 			</div>
