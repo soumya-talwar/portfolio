@@ -14,7 +14,9 @@
 	--line-height-small: 1.8rem;
 
 	--color-red: #ff5f57;
-	--color-gray: #999999;
 	--color-white: #ffffff;
+	--color-lightgray: #bbbbbb;
+	--color-gray: #999999;
 	--color-darkgray: #474747;
+	--color-black: #000000;
 }

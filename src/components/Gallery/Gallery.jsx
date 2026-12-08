@@ -54,7 +54,7 @@ function Gallery({ projects, setGallery }) {
 						ease: [0.22, 1, 0.36, 1],
 					}}>
 					<div
-						id="close"
+						id="gallery-close"
 						onClick={() => {
 							setGallery(false);
 							videoRef.current.pause();

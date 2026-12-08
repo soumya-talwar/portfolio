@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { AnimatePresence } from "motion/react";
 import Folder from "../../components/Folder/Folder";
 import Gallery from "../../components/Gallery/Gallery";
+import Captcha from "../../components/Captcha/Captcha";
 import { projects } from "../../data/projects";
 import "./Home.css";
 import hello1 from "../../assets/audio/hellos/1.m4a";
@@ -24,6 +25,8 @@ function Home() {
 	});
 	const [kaomoji, setKaomoji] = useState("ദ്ദി˙∇˙)ว");
 	const [gallery, setGallery] = useState(false);
+	const [captcha, setCaptcha] = useState(false);
+	const [contact, setContact] = useState(false);
 	useEffect(() => {
 		const preloadedVideos = projects.map((project) => {
 			const video = document.createElement("video");
@@ -92,6 +95,7 @@ function Home() {
 					}}
 					kaomoji="(⸝⸝0⸝⸝0⸝⸝)"
 					setKaomoji={setKaomoji}
+					action={() => setCaptcha(true)}
 				/>
 				<Folder
 					type="experiments"
@@ -128,6 +132,9 @@ function Home() {
 			/>
 			<AnimatePresence>
 				{gallery && <Gallery projects={projects} setGallery={setGallery} />}
+			</AnimatePresence>
+			<AnimatePresence>
+				{captcha && <Captcha setCaptcha={setCaptcha} setContact={setContact} />}
 			</AnimatePresence>
 		</>
 	);
