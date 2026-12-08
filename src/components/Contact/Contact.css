@@ -73,6 +73,7 @@
 
 #doodle {
 	color: var(--color-lightgray);
+	cursor: default;
 }
 
 #doodle.active {

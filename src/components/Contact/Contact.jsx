@@ -1,18 +1,24 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import emailjs from "@emailjs/browser";
+import p5 from "p5";
 import { motion } from "motion/react";
 import Captcha from "../Captcha/Captcha";
 import Doodle from "../Doodle/Doodle";
 import "./Contact.css";
 
 function Contact({ captcha, setCaptcha, setContact }) {
-	const [email, setEmail] = useState("COPY EMAIL");
-	const [doodle, setDoodle] = useState(false);
+	const [copy, setCopy] = useState("COPY EMAIL");
+	const sketchRef = useRef(null);
+	const [drawing, setDrawing] = useState(false);
+	const [instruction, setInstruction] = useState({
+		text: "draw a doodle",
+		visible: true,
+	});
 	useEffect(() => {
 		const keyboardEvents = (event) => {
 			if (event.key === "Escape") setContact(false);
 		};
 		window.addEventListener("keydown", keyboardEvents);
-
 		return () => window.removeEventListener("keydown", keyboardEvents);
 	}, []);
 	return (
@@ -52,10 +58,10 @@ function Contact({ captcha, setCaptcha, setContact }) {
 									id="email"
 									onClick={() => {
 										navigator.clipboard.writeText("soumya.talwar97@gmail.com");
-										setEmail("COPIED!");
-										setTimeout(() => setEmail("COPY EMAIL"), 1000);
+										setCopy("COPIED!");
+										setTimeout(() => setCopy("COPY EMAIL"), 1000);
 									}}>
-									[ {email} ]
+									[ {copy} ]
 								</h2>
 								<h2>
 									LOOK AT MY{" "}
@@ -75,13 +81,57 @@ function Contact({ captcha, setCaptcha, setContact }) {
 										INSTAGRAM
 									</a>
 								</h2>
-								<h2 id="doodle" className={doodle ? "active" : ""}>
-									<span id="doodle-mail">SEND A DOODLE</span> /{" "}
-									<span id="doodle-erase">ERASE IT</span>
+								<h2 id="doodle" className={drawing ? "active" : ""}>
+									<span
+										id="doodle-mail"
+										onClick={async () => {
+											const canvas = sketchRef.current;
+											const temp = canvas.createGraphics(
+												300,
+												(canvas.height * 300) / canvas.width,
+											);
+											temp.background(255);
+											temp.image(
+												canvas,
+												0,
+												0,
+												300,
+												(canvas.height * 300) / canvas.width,
+											);
+											const doodle = temp.canvas.toDataURL("image/jpeg", 0.5);
+											await emailjs.send(
+												"service_skuixqg",
+												"template_h1lyhmj",
+												{
+													doodle: doodle,
+												},
+												"36uTK-X3XMDFUCENb",
+											);
+										}}>
+										SEND A DOODLE
+									</span>{" "}
+									/{" "}
+									<span
+										id="doodle-erase"
+										onClick={() => {
+											sketchRef.current.clear();
+											setInstruction((prev) => ({
+												...prev,
+												visible: true,
+											}));
+											setDrawing(false);
+										}}>
+										ERASE IT
+									</span>
 								</h2>
 							</div>
 						</div>
-						<Doodle setDoodle={setDoodle} />
+						<Doodle
+							sketchRef={sketchRef}
+							setDrawing={setDrawing}
+							instruction={instruction}
+							setInstruction={setInstruction}
+						/>
 					</motion.div>
 				)}
 			</div>

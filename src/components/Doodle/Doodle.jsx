@@ -1,14 +1,9 @@
 import p5 from "p5";
-import { useState, useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import "./Doodle.css";
 
-function Doodle({ setDoodle }) {
+function Doodle({ sketchRef, setDrawing, instruction, setInstruction }) {
 	const drawRef = useRef(null);
-	const sketchRef = useRef(null);
-	const [instruction, setInstruction] = useState({
-		text: "draw a doodle",
-		visible: true,
-	});
 	useEffect(() => {
 		const sketch = (p) => {
 			p.setup = () => {
@@ -24,7 +19,7 @@ function Doodle({ setDoodle }) {
 				p.fill(0);
 				p.strokeWeight(8);
 				p.line(p.mouseX, p.mouseY, p.pmouseX, p.pmouseY);
-				setDoodle(true);
+				setDrawing(true);
 			};
 		};
 		sketchRef.current = new p5(sketch, drawRef.current);
@@ -42,9 +37,11 @@ function Doodle({ setDoodle }) {
 			onMouseLeave={() =>
 				setInstruction({ ...instruction, text: "draw a doodle" })
 			}>
-			<p id="instruction" className={instruction.visible ? "" : "invisible"}>
-				{instruction.text}
-			</p>
+			<div id="instruction-wrapper">
+				<p id="instruction" className={instruction.visible ? "" : "invisible"}>
+					{instruction.text}
+				</p>
+			</div>
 		</div>
 	);
 }
