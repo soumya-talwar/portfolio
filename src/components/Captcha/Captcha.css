@@ -1,15 +1,3 @@
-#captcha-wrapper {
-	width: 100vw;
-	height: 100vh;
-	position: absolute;
-	top: 0;
-	left: 0;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	z-index: 2;
-}
-
 #captcha {
 	width: 45%;
 	height: fit-content;

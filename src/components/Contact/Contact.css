@@ -1,0 +1,90 @@
+#contact-wrapper {
+	width: 100vw;
+	height: 100vh;
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 2;
+}
+
+#contact {
+	position: relative;
+	width: 90%;
+	height: 80%;
+	display: flex;
+	background: rgba(255, 255, 255, 0.15);
+	backdrop-filter: blur(40px);
+	-webkit-backdrop-filter: blur(40px);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 25px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+#contact-close {
+	position: absolute;
+	top: 5%;
+	left: 2%;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 100%;
+	background-color: var(--color-red);
+	border: 0.5px solid var(--color-gray);
+	cursor: pointer;
+}
+
+#contact-info {
+	width: 50%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 5rem 0 5rem 5rem;
+	gap: 3rem;
+}
+
+#contact-headline {
+	font-size: var(--font-size-largest);
+	letter-spacing: var(--letter-spacing-largest);
+	text-transform: uppercase;
+}
+
+#contact-links {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
+#contact-links h2 {
+	font-size: var(--font-size-large);
+	letter-spacing: var(--letter-spacing-bigger);
+	line-height: 2rem;
+}
+
+#contact-links a {
+	text-decoration: underline;
+	text-underline-offset: 0.5rem;
+}
+
+#email {
+	cursor: pointer;
+}
+
+#doodle {
+	color: var(--color-lightgray);
+}
+
+#doodle.active {
+	color: var(--color-black);
+}
+
+#doodle.active span {
+	cursor: pointer;
+	text-decoration: none;
+}
+
+#doodle.active span:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.5rem;
+}
