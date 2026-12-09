@@ -23,7 +23,8 @@ function Home() {
 		left: 0,
 		index: 0,
 	});
-	const [kaomoji, setKaomoji] = useState("ദ്ദി˙∇˙)ว");
+	const [headline, setHeadline] = useState("i build unusual experiences");
+	const [kaomoji, setKaomoji] = useState("ᕕ( ᐛ )ᕗ");
 	const [gallery, setGallery] = useState(false);
 	const [captcha, setCaptcha] = useState(true);
 	const [contact, setContact] = useState(false);
@@ -67,7 +68,7 @@ function Home() {
 					}}>
 					SOUMYA TALWAR
 				</p>
-				<h1 id="headline">i build unusual experiences</h1>
+				<h1 id="headline">{headline}</h1>
 				<h1 id="kaomoji">{kaomoji}</h1>
 				<Folder
 					type="projects"
@@ -79,7 +80,9 @@ function Home() {
 						duration: 4,
 						delay: 0,
 					}}
-					kaomoji="ᕕ( ᐛ )ᕗ"
+					headline="you'll like these!"
+					setHeadline={setHeadline}
+					kaomoji="ദ്ദി˙∇˙)ว"
 					setKaomoji={setKaomoji}
 					action={() => setGallery(true)}
 				/>
@@ -93,6 +96,8 @@ function Home() {
 						duration: 4.5,
 						delay: -2,
 					}}
+					headline="i was hoping you'd say hi"
+					setHeadline={setHeadline}
 					kaomoji="(⸝⸝0⸝⸝0⸝⸝)"
 					setKaomoji={setKaomoji}
 					action={() => setContact(true)}
@@ -107,12 +112,14 @@ function Home() {
 						duration: 3.5,
 						delay: -1,
 					}}
+					headline="just a couple curiosities"
+					setHeadline={setHeadline}
 					kaomoji="〜⁠(⁠꒪⁠꒳⁠꒪⁠)⁠〜"
 					setKaomoji={setKaomoji}
 				/>
 				<Folder
 					type="services"
-					title="what i offer professionally"
+					title="professional expertise"
 					animation={{
 						x: [0, 40],
 						y: [0, 20],
@@ -120,6 +127,8 @@ function Home() {
 						duration: 4.25,
 						delay: -3,
 					}}
+					headline="we should work together!"
+					setHeadline={setHeadline}
 					kaomoji="∠( ᐛ 」∠)＿"
 					setKaomoji={setKaomoji}
 				/>
