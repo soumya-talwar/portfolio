@@ -116,6 +116,16 @@
 	letter-spacing: var(--letter-spacing-big);
 }
 
+#project-links {
+	font-size: var(--font-size-small);
+	letter-spacing: var(--letter-spacing-big);
+}
+
+#project-links a {
+	text-decoration: underline;
+	text-underline-offset: 0.25rem;
+}
+
 #gallery-video {
 	height: 100%;
 	width: 25%;

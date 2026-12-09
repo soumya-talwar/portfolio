@@ -106,6 +106,22 @@ function Gallery({ projects, setGallery }) {
 						<h2 id="project-subhead">{projects[selected].description}</h2>
 						<p id="project-tools">{projects[selected].tools.join(" / ")}</p>
 						<p id="project-year">{`Built in ${projects[selected].year}`}</p>
+						<p id="project-links">
+							{projects[selected].links.map((link, index) =>
+								index === projects[selected].links.length - 1 ? (
+									<a href={link.url} target="_blank">
+										{link.cta}
+									</a>
+								) : (
+									<>
+										<a href={link.url} target="_blank">
+											{link.cta}
+										</a>{" "}
+										<span> / </span>
+									</>
+								),
+							)}
+						</p>
 					</div>
 					<div id="gallery-video">
 						<video
