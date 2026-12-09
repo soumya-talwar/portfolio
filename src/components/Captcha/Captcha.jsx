@@ -49,8 +49,8 @@ function Captcha({ setCaptcha, setContact }) {
 					}}></div>
 				<h1 id="captcha-headline">COMPLIMENT ME TO CONTINUE</h1>
 				<p id="captcha-description">
-					Captcha, but instead of proving you’re human, prove you’re kind. (My
-					code will check if the compliment is any good.) Press enter to send.
+					Captcha, but instead of proving you’re human, prove you’re kind. My
+					code will check if the compliment is any good.
 				</p>
 				<input
 					type="text"

@@ -7,7 +7,7 @@ import Doodle from "../Doodle/Doodle";
 import "./Contact.css";
 
 function Contact({ captcha, setCaptcha, setContact }) {
-	const [copy, setCopy] = useState("COPY EMAIL");
+	const [copy, setCopy] = useState("COPY MY EMAIL");
 	const sketchRef = useRef(null);
 	const [drawing, setDrawing] = useState(false);
 	const [instruction, setInstruction] = useState({
@@ -59,12 +59,12 @@ function Contact({ captcha, setCaptcha, setContact }) {
 									onClick={() => {
 										navigator.clipboard.writeText("soumya.talwar97@gmail.com");
 										setCopy("COPIED!");
-										setTimeout(() => setCopy("COPY EMAIL"), 1000);
+										setTimeout(() => setCopy("COPY MY EMAIL"), 1000);
 									}}>
 									[ {copy} ]
 								</h2>
 								<h2>
-									LOOK AT MY{" "}
+									FIND ME ON{" "}
 									<a
 										href="https://in.linkedin.com/in/soumya-talwar-25596015a"
 										target="_blank"
@@ -73,7 +73,7 @@ function Contact({ captcha, setCaptcha, setContact }) {
 									</a>
 								</h2>
 								<h2>
-									SEE MY{" "}
+									WATCH MY{" "}
 									<a
 										href="https://www.instagram.com/soumyaishavingfun/"
 										target="_blank"
