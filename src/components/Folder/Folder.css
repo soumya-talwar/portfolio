@@ -16,16 +16,9 @@
 	height: 35%;
 }
 
-#stage-experiments {
-	bottom: 0;
-	left: 0;
-	width: 30%;
-	height: 35%;
-}
-
 #stage-services {
 	bottom: 0;
-	right: 0;
+	right: 10%;
 	width: 30%;
 	height: 35%;
 }
@@ -49,24 +42,18 @@
 
 #folder-projects {
 	width: 13vw;
-	top: 20%;
+	top: 30%;
 	left: 15%;
 }
 
 #folder-contact {
-	width: 6vw;
+	width: 5vw;
 	top: 25%;
 	right: 30%;
 }
 
-#folder-experiments {
-	width: 5vw;
-	bottom: 40%;
-	left: 35%;
-}
-
 #folder-services {
-	width: 10vw;
+	width: 8vw;
 	bottom: 35%;
 	right: 40%;
 }

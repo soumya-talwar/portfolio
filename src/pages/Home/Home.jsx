@@ -105,21 +105,6 @@ function Home() {
 					action={() => setContact(true)}
 				/>
 				<Folder
-					type="experiments"
-					title="smaller experiments"
-					animation={{
-						x: [0, 45],
-						y: [0, -30],
-						rotate: [0, 5],
-						duration: 3.5,
-						delay: -1,
-					}}
-					headline="just a couple curiosities"
-					setHeadline={setHeadline}
-					kaomoji="〜⁠(⁠꒪⁠꒳⁠꒪⁠)⁠〜"
-					setKaomoji={setKaomoji}
-				/>
-				<Folder
 					type="services"
 					title="professional expertise"
 					animation={{
