@@ -7,12 +7,13 @@
 	--font-size-regular: 0.9rem;
 	--font-size-small: 0.8rem;
 
-	--letter-spacing-largest: 10px;
+	--letter-spacing-largest: 9px;
 	--letter-spacing-large: 8px;
 	--letter-spacing-bigger: 4px;
 	--letter-spacing-big: 2px;
-	--letter-spacing-regular: 1px;
+	--letter-spacing-regular: 1.3px;
 
+	--line-height-big: 3rem;
 	--line-height-small: 1.8rem;
 
 	--color-red: #ff5f57;

@@ -106,19 +106,19 @@
 }
 
 #project-tools {
-	font-size: var(--font-size-small);
-	letter-spacing: var(--letter-spacing-big);
+	font-size: var(--font-size-regular);
+	letter-spacing: var(--letter-spacing-regular);
 	line-height: var(--line-height-small);
 }
 
 #project-year {
-	font-size: var(--font-size-small);
-	letter-spacing: var(--letter-spacing-big);
+	font-size: var(--font-size-regular);
+	letter-spacing: var(--letter-spacing-regular);
 }
 
 #project-links {
-	font-size: var(--font-size-small);
-	letter-spacing: var(--letter-spacing-big);
+	font-size: var(--font-size-regular);
+	letter-spacing: var(--letter-spacing-regular);
 }
 
 #project-links a {

@@ -24,7 +24,6 @@ function Services({ setServices }) {
 						ease: [0.22, 1, 0.36, 1],
 					}}>
 					<div id="services-close" onClick={() => setServices(false)}></div>
-					{/* <h1 id="services-headline">WHAT DO I BRING?</h1> */}
 					<h2 id="services-subhead">
 						I'm a designer and creative technologist building interactive
 						products and experiences

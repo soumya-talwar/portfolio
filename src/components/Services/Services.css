@@ -40,16 +40,10 @@
 	cursor: pointer;
 }
 
-#services-headline {
-	font-size: var(--font-size-largest);
-	letter-spacing: var(--letter-spacing-largest);
-	text-transform: uppercase;
-}
-
 #services-subhead {
 	font-size: var(--font-size-large);
 	letter-spacing: var(--letter-spacing-bigger);
-	line-height: 3rem;
+	line-height: var(--line-height-big);
 	text-transform: uppercase;
 }
 

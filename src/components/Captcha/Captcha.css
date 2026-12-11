@@ -35,8 +35,8 @@
 
 #captcha-description,
 #captcha-error {
-	font-size: var(--font-size-small);
-	letter-spacing: var(--letter-spacing-big);
+	font-size: var(--font-size-regular);
+	letter-spacing: var(--letter-spacing-regular);
 	line-height: var(--line-height-small);
 }
 
