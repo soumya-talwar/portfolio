@@ -3,6 +3,7 @@ import { AnimatePresence } from "motion/react";
 import Folder from "../../components/Folder/Folder";
 import Gallery from "../../components/Gallery/Gallery";
 import Contact from "../../components/Contact/Contact";
+import Services from "../../components/Services/Services";
 import { projects } from "../../data/projects";
 import "./Home.css";
 import hello1 from "../../assets/audio/hellos/1.m4a";
@@ -28,6 +29,7 @@ function Home() {
 	const [gallery, setGallery] = useState(false);
 	const [captcha, setCaptcha] = useState(true);
 	const [contact, setContact] = useState(false);
+	const [services, setServices] = useState(false);
 	useEffect(() => {
 		const preloadedVideos = projects.map((project) => {
 			const video = document.createElement("video");
@@ -131,6 +133,7 @@ function Home() {
 					setHeadline={setHeadline}
 					kaomoji="∠( ᐛ 」∠)＿"
 					setKaomoji={setKaomoji}
+					action={() => setServices(true)}
 				/>
 			</div>
 			<img
@@ -150,6 +153,9 @@ function Home() {
 						setContact={setContact}
 					/>
 				)}
+			</AnimatePresence>
+			<AnimatePresence>
+				{services && <Services setServices={setServices} />}
 			</AnimatePresence>
 		</>
 	);

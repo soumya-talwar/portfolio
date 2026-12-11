@@ -1,0 +1,60 @@
+#services-wrapper {
+	width: 100vw;
+	height: 100vh;
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 2;
+}
+
+#services {
+	position: relative;
+	width: 50%;
+	height: 85%;
+	overflow-y: scroll;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 5rem;
+	gap: 2rem;
+	background: rgba(255, 255, 255, 0.15);
+	backdrop-filter: blur(40px);
+	-webkit-backdrop-filter: blur(40px);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 25px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+#services-close {
+	position: absolute;
+	top: 5%;
+	left: 4%;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 100%;
+	background-color: var(--color-red);
+	border: 0.5px solid var(--color-gray);
+	cursor: pointer;
+}
+
+#services-headline {
+	font-size: var(--font-size-largest);
+	letter-spacing: var(--letter-spacing-largest);
+	text-transform: uppercase;
+}
+
+#services-subhead {
+	font-size: var(--font-size-large);
+	letter-spacing: var(--letter-spacing-bigger);
+	line-height: 3rem;
+	text-transform: uppercase;
+}
+
+#services-description {
+	font-size: var(--font-size-regular);
+	letter-spacing: var(--letter-spacing-regular);
+	line-height: var(--line-height-small);
+}
