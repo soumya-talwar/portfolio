@@ -88,7 +88,7 @@ export const projects = [
 	{
 		url: "eek",
 		title: "How to end marriage talks without saying a word",
-		description: "A talisman to protect me from talks of marriage",
+		description: "A talisman that screams when 'marriage' is spoken around me",
 		year: 2026,
 		tools: [
 			"ESP32",
