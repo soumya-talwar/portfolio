@@ -127,6 +127,7 @@ function Gallery({ projects, setGallery }) {
 						<video
 							key={projects[selected].url}
 							ref={videoRef}
+							preload="auto"
 							poster={
 								visuals[
 									`../../assets/images/projects/${projects[selected].url}.png`
