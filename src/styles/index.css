@@ -60,3 +60,34 @@ h6 {
 .hidden {
 	opacity: 0 !important;
 }
+
+#mobile {
+	height: 90vh;
+	width: 100vw;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	padding: 2rem;
+	gap: 1.5rem;
+}
+
+#mobile h2 {
+	font-size: var(--font-size-large);
+	line-height: var(--line-height-big);
+	letter-spacing: var(--letter-spacing-bigger);
+	text-transform: uppercase;
+}
+
+#mobile p {
+	font-size: var(--font-size-regular);
+	letter-spacing: var(--letter-spacing-regular);
+	line-height: var(--line-height-small);
+}
+
+#mobile img {
+	margin-top: 1rem;
+	height: 5rem;
+	width: auto;
+}
